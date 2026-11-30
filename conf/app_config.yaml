@@ -1,0 +1,52 @@
+# 日志配置
+logging:
+  file:
+    enable: true
+    level: INFO
+    path: logs
+    rotation: "10 MB"
+    retention: "7 days"
+  console:
+    enable: true
+    level: INFO
+
+# 数据库 travel_meta 的配置
+db_meta:
+  host: ${oc.env:MYSQL_HOST,127.0.0.1}
+  port: ${oc.env:MYSQL_PORT,3306}
+  user: ${oc.env:MYSQL_USER,root}
+  password: ${oc.env:MYSQL_PASSWORD,Atguigu.123}
+  database: travel_meta
+
+# 数据库 travel_dw 的配置
+db_dw:
+  host: ${oc.env:MYSQL_HOST,127.0.0.1}
+  port: ${oc.env:MYSQL_PORT,3306}
+  user: ${oc.env:MYSQL_USER,root}
+  password: ${oc.env:MYSQL_PASSWORD,Atguigu.123}
+  database: travel_dw
+
+# qdrant 的配置
+qdrant:
+  host: 127.0.0.1
+  port: 6333
+  embedding_size: 1024
+  column_collection: travel_column_collection
+  metric_collection: travel_metric_collection
+
+# embedding 的配置
+embedding:
+  host: 127.0.0.1
+  port: 8081
+  model: BAAI/bge-large-zh-v1.5
+
+# es 的配置
+es:
+  host: 127.0.0.1
+  port: 9200
+  index_name: travel_value_index
+
+# llm 的配置
+llm:
+  model_name: ${oc.env:DEEPSEEK_MODEL,deepseek-chat}
+  api_key: ${oc.env:DEEPSEEK_API_KEY,''}

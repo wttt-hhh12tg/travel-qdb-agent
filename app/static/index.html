@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅游问数 · Travel Data Agent</title>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 侧边栏 ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">旅</div>
+      <div class="brand-text">
+        <h1>旅游问数</h1>
+        <p>Travel Data Agent</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2 class="panel-title">示例问题</h2>
+      <div class="chips" id="examples"></div>
+    </section>
+
+    <section class="panel panel-grow">
+      <h2 class="panel-title">历史记录</h2>
+      <ul class="history" id="history">
+        <li class="history-empty">暂无记录</li>
+      </ul>
+    </section>
+
+    <div class="side-foot">
+      <span class="dot"></span>
+      <span>travel_dw · 50 万行 · 8 张表</span>
+    </div>
+  </aside>
+
+  <!-- ============ 主区域 ============ -->
+  <main class="main">
+
+    <header class="hero">
+      <h2>用一句话，问清经营数据</h2>
+      <p>订单 · 收入 · 退款 · 优惠 · 转化 —— 自然语言直接查，无需写 SQL</p>
+    </header>
+
+    <form class="ask" id="askForm">
+      <textarea id="query" rows="1" placeholder="例如：本月订单量是多少" autocomplete="off"></textarea>
+      <button type="submit" id="submitBtn">
+        <span class="btn-label">查询</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </form>
+
+    <!-- 进度 -->
+    <section class="progress" id="progress" hidden>
+      <div class="progress-head">
+        <div class="progress-status">
+          <span class="pulse"></span>
+          <span id="progressLabel">正在理解问题</span>
+        </div>
+        <span class="timer" id="timer">0.0s</span>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <!-- 错误 -->
+    <section class="error" id="error" hidden></section>
+
+    <!-- 结果 -->
+    <section class="result" id="result" hidden>
+      <div class="result-head">
+        <h3>查询结果</h3>
+        <div class="meta" id="resultMeta"></div>
+      </div>
+      <div class="table-wrap" id="tableWrap"></div>
+      <details class="sql-block" id="sqlBlock">
+        <summary>
+          <span>查看生成的 SQL</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </summary>
+        <div class="sql-body">
+          <button class="copy" id="copySql" type="button">复制</button>
+          <pre><code id="sqlText"></code></pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- 空状态 -->
+    <section class="empty" id="empty">
+      <svg class="empty-art" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true">
+        <rect x="14" y="18" width="92" height="60" rx="8" fill="none" stroke="#B9D2D7" stroke-width="1.6"/>
+        <path d="M14 34h92" stroke="#B9D2D7" stroke-width="1.6"/>
+        <circle cx="24" cy="26" r="1.8" fill="#B9D2D7"/>
+        <circle cx="32" cy="26" r="1.8" fill="#B9D2D7"/>
+        <circle cx="40" cy="26" r="1.8" fill="#B9D2D7"/>
+        <rect x="24" y="44" width="30" height="4" rx="2" fill="#CFFAFE"/>
+        <rect x="24" y="54" width="46" height="4" rx="2" fill="#E1EBEC"/>
+        <rect x="24" y="64" width="38" height="4" rx="2" fill="#E1EBEC"/>
+        <circle cx="86" cy="60" r="14" fill="none" stroke="#8FDCEA" stroke-width="1.6"/>
+        <path d="M96 70l8 8" stroke="#8FDCEA" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <p class="empty-title">还没有查询</p>
+      <p class="empty-desc">输入一个问题，或点左侧示例开始</p>
+    </section>
+
+  </main>
+</div>
+<script src="/static/app.js?v=2"></script>
+</body>
+</html>
