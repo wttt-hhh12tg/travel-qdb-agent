@@ -48,5 +48,10 @@ es:
 
 # llm 的配置
 llm:
+  # deepseek：走云端 DeepSeek（默认）；local：走本机 OpenAI 兼容端点
+  provider: ${oc.env:LLM_PROVIDER,deepseek}
   model_name: ${oc.env:DEEPSEEK_MODEL,deepseek-chat}
   api_key: ${oc.env:DEEPSEEK_API_KEY,''}
+  # 本地模型（provider=local 时生效，不影响上面的 DeepSeek 配置）
+  local_model: ${oc.env:LOCAL_MODEL_NAME,qwen3-0.6b-local}
+  local_base_url: ${oc.env:LOCAL_BASE_URL,http://127.0.0.1:8080/v1}

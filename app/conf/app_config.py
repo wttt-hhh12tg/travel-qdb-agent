@@ -69,6 +69,9 @@ class ESConfig:
 class LLMConfig:
     model_name: str
     api_key: str
+    provider: str = "deepseek"          # deepseek | local
+    local_model: str = "qwen3-0.6b-local"
+    local_base_url: str = "http://127.0.0.1:8080/v1"
 
 
 # ==================== 应用总配置模型 ====================
